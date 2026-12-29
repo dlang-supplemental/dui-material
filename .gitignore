@@ -19,3 +19,13 @@ examples/**/*.lib
 examples/**/*.pdb
 examples/**/*.ttf
 examples/**/OFL.txt
+!demo
+!demo/**
+demo/.dub
+demo/dub.selections.json
+demo/*.exe
+demo/*.obj
+demo/*.lib
+demo/*.pdb
+demo/*.ttf
+demo/OFL.txt

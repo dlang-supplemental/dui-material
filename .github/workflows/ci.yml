@@ -51,3 +51,19 @@ jobs:
       - name: Build release library
         run: dub build --compiler=ldc2 --build=release
         working-directory: dui-material
+      - name: Build & self-test dui-material-demo (POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        working-directory: dui-material/demo
+        run: |
+          dub build --compiler=ldc2 --config=application --build=release
+          ./dui-material-demo --self-test
+      - name: Build & self-test dui-material-demo (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: dui-material/demo
+        run: |
+          dub build --compiler=ldc2 --config=windowed --build=release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $p = Start-Process -FilePath .\dui-material-demo.exe -ArgumentList '--self-test' -Wait -PassThru -NoNewWindow
+          exit $p.ExitCode

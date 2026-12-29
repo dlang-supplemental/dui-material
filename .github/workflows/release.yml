@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            triplet: linux-x64
+            cfg: application
+          - os: ubuntu-24.04-arm
+            triplet: linux-arm64
+            cfg: application
+          - os: windows-latest
+            triplet: windows-x64
+            cfg: windowed
+          - os: windows-11-arm
+            triplet: windows-arm64
+            cfg: windowed
+          - os: macos-15
+            triplet: macos-arm64
+            cfg: application
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout dui-material
+        uses: actions/checkout@v7
+        with:
+          path: dui-material
+      - name: Checkout dui (main)
+        uses: actions/checkout@v7
+        with:
+          repository: dlang-supplemental/dui
+          path: dui
+          ref: main
+      - name: Checkout dew (main)
+        uses: actions/checkout@v7
+        with:
+          repository: dlang-supplemental/dew
+          path: dew
+          ref: main
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - name: Register local sibling deps
+        shell: bash
+        run: |
+          dub add-local dew
+          dub add-local dui
+      - name: Stamp version
+        id: ver
+        shell: bash
+        run: |
+          VER="$(tr -d '[:space:]' < dui-material/VERSION)"
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VER="${GITHUB_REF_NAME#v}"
+          fi
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          echo "REL_VER=${VER}" >> "$GITHUB_ENV"
+      - name: Build dui-material-demo
+        run: dub build --root=dui-material/demo --compiler=ldc2 --config=${{ matrix.cfg }} --build=release
+      - name: Stage archive
+        shell: bash
+        run: |
+          mkdir -p "dist/demo-${{ matrix.triplet }}"
+          cp dui-material/demo/dui-material-demo* "dist/demo-${{ matrix.triplet }}/" 2>/dev/null || true
+          cp dui/assets/fonts/GoogleSans.ttf dui/assets/fonts/GoogleSans-Italic.ttf dui/assets/fonts/OFL.txt "dist/demo-${{ matrix.triplet }}/" 2>/dev/null || true
+          cp dui-material/LICENSE dui-material/README.md dui-material/VERSION "dist/demo-${{ matrix.triplet }}/" 2>/dev/null || true
+      - uses: actions/upload-artifact@v7
+        with:
+          name: demo-${{ matrix.triplet }}
+          path: dist/demo-${{ matrix.triplet }}/**
+          retention-days: 1
+
+  pack:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: slices
+      - name: Pack archives & SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          VER="${GITHUB_REF_NAME#v}"
+          shopt -s nullglob
+          for d in slices/demo-*; do
+            trip=${d#slices/demo-}
+            if [[ "$trip" == windows-* ]]; then
+              (cd "$d" && zip -r "../../release/dui-material-demo-${VER}-${trip}.zip" .)
+            else
+              tar -czf "release/dui-material-demo-${VER}-${trip}.tar.gz" -C "$d" .
+            fi
+          done
+          (cd release && sha256sum * > SHA256SUMS)
+          ls -la release
+      - uses: softprops/action-gh-release@v3
+        with:
+          name: DUI Material & Demo ${{ github.ref_name }}
+          files: release/*
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -22,6 +22,17 @@ DuiApp app;
 app.theme.useThemePack("material-3", ColorRgba.rgb(103, 80, 164), true);
 ```
 
+## Demo App (`dui-material-demo`)
+
+An interactive desktop showcase lives under `demo/`:
+
+```powershell
+dub build --root=demo --compiler=ldc2 --config=windowed --build=release
+.\demo\dui-material-demo.exe
+```
+
+Features live seed color switching, Sparkle/Ripple mode toggle, top radial tint glow toggle, Light/Dark animated theme transition, all M3 button variants and spring controls, live OKLCH color swatches, and an in-place `DuiThemePack` catalog switcher.
+
 ## License
 
 BSL-1.0. Material Design 3 interaction timings, state-layer opacities, and tonal concepts are informed by Flutter's Material library (BSD 3-Clause) and Material Color Utilities (Apache-2.0).
