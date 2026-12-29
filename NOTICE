@@ -1,0 +1,7 @@
+DUI Material — Design Reference Attribution
+
+Interaction timings, state-layer opacities, and Material Design 3 visual token
+concepts are informed by Flutter's Material library (BSD 3-Clause License,
+Copyright 2014 The Flutter Authors) and Material Color Utilities tonal system
+(Apache License 2.0, Copyright Google LLC). All code in this repository is a
+clean-room D implementation built on `dui` and `dew`.

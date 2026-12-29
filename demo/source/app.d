@@ -576,11 +576,14 @@ private int runDumpShots(string outDir) @trusted
         }
     }
 
-    shoot("01-buttons", false, 0, ColorRgba.rgb(103, 80, 164), "Violet");
-    shoot("01-buttons", true, 0, ColorRgba.rgb(75, 139, 255), "Cobalt");
-    shoot("02-controls", false, 1, ColorRgba.rgb(103, 80, 164), "Violet");
-    shoot("03-colors", true, 2, ColorRgba.rgb(15, 157, 88), "Emerald");
-    shoot("04-themes", false, 3, ColorRgba.rgb(103, 80, 164), "Violet");
+    shoot("violet",  false, 0, ColorRgba.rgb(103, 80, 164), "Violet");
+    shoot("violet",  true,  0, ColorRgba.rgb(103, 80, 164), "Violet");
+    shoot("cobalt",  false, 0, ColorRgba.rgb(75, 139, 255), "Cobalt");
+    shoot("cobalt",  true,  0, ColorRgba.rgb(75, 139, 255), "Cobalt");
+    shoot("emerald", false, 2, ColorRgba.rgb(15, 157, 88),  "Emerald");
+    shoot("emerald", true,  2, ColorRgba.rgb(15, 157, 88),  "Emerald");
+    shoot("rose",    false, 1, ColorRgba.rgb(233, 30, 99),  "Rose");
+    shoot("rose",    true,  1, ColorRgba.rgb(233, 30, 99),  "Rose");
     return ok ? 0 : 1;
 }
 
