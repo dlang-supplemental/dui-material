@@ -1,0 +1,27 @@
+name "dui-material"
+description "Material Design 3 theme pack, OKLCH ColorScheme.fromSeed, and M3 widget wrappers for DUI"
+authors "amdphreak"
+copyright "Copyright © 2026, dlang-supplemental contributors"
+license "BSL-1.0"
+version "0.1.0"
+
+targetType "library"
+targetName "dui-material"
+
+dependency "dui" version="~>0.8.5"
+dependency "dew" version="~>0.1.27"
+
+configuration "library" {
+	targetType "library"
+	importPaths "source"
+	sourcePaths "source"
+	stringImportPaths "."
+}
+
+configuration "unittest" {
+	targetType "library"
+	importPaths "source"
+	sourcePaths "source"
+	stringImportPaths "."
+	versions "Tgc_default" "DewHeadless"
+}

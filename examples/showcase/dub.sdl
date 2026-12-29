@@ -1,0 +1,11 @@
+name "dui-material-showcase"
+description "Headless PNG showcase renderer for dui-material"
+authors "amdphreak"
+license "BSL-1.0"
+targetType "executable"
+targetName "dui-material-showcase"
+
+dependency "dui-material" path="../.."
+dependency "dui" version="~>0.8.5"
+dependency "dew" version="~>0.1.27"
+versions "DewHeadless"

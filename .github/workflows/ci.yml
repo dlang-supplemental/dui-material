@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+          - os: windows-latest
+          - os: macos-15
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout dui-material
+        uses: actions/checkout@v7
+        with:
+          path: dui-material
+      - name: Checkout dui (main)
+        uses: actions/checkout@v7
+        with:
+          repository: dlang-supplemental/dui
+          path: dui
+          ref: main
+      - name: Checkout dew (main)
+        uses: actions/checkout@v7
+        with:
+          repository: dlang-supplemental/dew
+          path: dew
+          ref: main
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - name: Register local sibling deps
+        shell: bash
+        run: |
+          dub add-local dew
+          dub add-local dui
+      - name: Run unit tests
+        run: dub test --compiler=ldc2
+        working-directory: dui-material
+      - name: Build release library
+        run: dub build --compiler=ldc2 --build=release
+        working-directory: dui-material
