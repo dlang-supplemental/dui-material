@@ -181,6 +181,8 @@ unittest
     app.init((ref UiBuilder ui) {
         return StyledButton("Material", ButtonVariant.accent, null).width(140).height(40);
     }, new SoftwareBackend(200, 80));
+    app.anims.reducedMotion = false;
+    app.ink.reducedMotion = false;
     app.dew.resize(200, 80);
     app.frame();
     app.pointer(mouseDown(50, 20, PointerButton.Left));
@@ -192,4 +194,10 @@ unittest
     foreach (_; 0 .. 25)
         app.ink.tick(25f);
     assert(app.ink.activeRippleCount() == 0);
+
+    // Reduced-motion mode suppresses ripples deterministically.
+    app.anims.reducedMotion = true;
+    app.pointer(mouseDown(50, 20, PointerButton.Left));
+    assert(app.ink.activeRippleCount() == 0);
+    app.pointer(mouseUp(50, 20, PointerButton.Left));
 }
