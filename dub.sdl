@@ -8,8 +8,8 @@ version "0.1.0"
 targetType "library"
 targetName "dui-material"
 
-dependency "dui" version="~>0.8.5"
-dependency "dew" version="~>0.1.27"
+dependency "dui" version="~>0.8.12"
+dependency "dew" version="~>0.1.28"
 
 configuration "library" {
 	targetType "library"

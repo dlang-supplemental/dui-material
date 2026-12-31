@@ -95,11 +95,9 @@ private Widget buildM3Showcase(ref State!bool swA, ref State!bool swB, ref State
 
 unittest
 {
-    static if (__traits(compiles, { import dui.conformance : exportThemeTokensSnapshotJson; }))
-    {
-        import dui.conformance : exportThemeTokensSnapshotJson, exportUiCheckSnapshotJson, UiCheckSnapshotOptions;
+    import dui.conformance : exportThemeTokensSnapshotJson, exportUiCheckSnapshotJson, UiCheckSnapshotOptions;
 
-        registerMaterial3Themes();
+    registerMaterial3Themes();
 
     static immutable SeedCase[] seeds = [
         SeedCase("violet", ColorRgba.rgb(103, 80, 164)),
@@ -159,6 +157,5 @@ unittest
                     exportUiCheckSnapshotJson(app, opts));
             }
         }
-    }
     }
 }

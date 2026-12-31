@@ -67,3 +67,30 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $p = Start-Process -FilePath .\dui-material-demo.exe -ArgumentList '--self-test' -Wait -PassThru -NoNewWindow
           exit $p.ExitCode
+
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dui-material
+        uses: actions/checkout@v7
+        with:
+          path: dui-material
+      - name: Checkout ui-check
+        uses: actions/checkout@v7
+        with:
+          repository: dev-centr/view-check
+          ref: main
+          path: ui-check
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - name: Build ui-check
+        working-directory: ui-check
+        run: dub build --compiler=ldc2 --config=executable
+      - name: Export DUI conformance snapshots
+        working-directory: dui-material
+        env:
+          UI_CHECK_OUT_DIR: ${{ github.workspace }}/ui-check-snapshots
+        run: dub test --compiler=ldc2
+      - name: Run ui-check --profile dui
+        run: ./ui-check/ui-check --profiles ./ui-check/profiles --profile dui --snapshot-dir "${{ github.workspace }}/ui-check-snapshots"

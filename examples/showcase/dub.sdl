@@ -6,6 +6,6 @@ targetType "executable"
 targetName "dui-material-showcase"
 
 dependency "dui-material" path="../.."
-dependency "dui" version="~>0.8.5"
-dependency "dew" version="~>0.1.27"
+dependency "dui" version="~>0.8.12"
+dependency "dew" version="~>0.1.28"
 versions "DewHeadless"
