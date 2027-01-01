@@ -3,13 +3,13 @@ description "Material Design 3 theme pack, OKLCH ColorScheme.fromSeed, and M3 wi
 authors "amdphreak"
 copyright "Copyright © 2026, dlang-supplemental contributors"
 license "BSL-1.0"
-version "0.1.0"
+version "0.1.1"
 
 targetType "library"
 targetName "dui-material"
 
-dependency "dui" version="~>0.8.12"
-dependency "dew" version="~>0.1.28"
+dependency "dui" version="~>0.8.15"
+dependency "dew" version="~>0.1.31"
 
 configuration "library" {
 	targetType "library"

@@ -3,7 +3,7 @@ description "Interactive Material Design 3 theme pack & component showcase built
 authors "amdphreak"
 copyright "Copyright © 2026, dlang-supplemental contributors"
 license "BSL-1.0"
-version "0.1.0"
+version "0.1.1"
 
 targetType "executable"
 targetName "dui-material-demo"
@@ -12,8 +12,8 @@ importPaths "source"
 stringImportPaths ".." "."
 
 dependency "dui-material" path=".."
-dependency "dui" version="~>0.8.12"
-dependency "dew" version="~>0.1.28"
+dependency "dui" version="~>0.8.15"
+dependency "dew" version="~>0.1.31"
 dependency "tgc" version="~>0.2.0"
 
 configuration "windowed" {
